@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBlog | Profile Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f0f2f5;
+      color: #333;
+    }
+
+    .profile-section {
+      width: 90%;
+      max-width: 950px;
+      margin: 30px auto 20px auto;
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .profile-section:hover {
+      transform: translateY(-3px);
+    }
+
+    .profile-pic {
+      width: 200px;
+      height: 200px;
+      background-color: whitesmoke;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      margin-bottom: 10px;
+      transition: transform 0.3s;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+    }
+
+    input {
+      margin: 10px auto;
+      display: block;
+    }
+
+    .profile-name {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 10px 0 5px;
+    }
+
+    .profile-bio {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .stat h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1877f2;
+    }
+
+    .stat p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 22px;
+      border-radius: 30px;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #1877f2;
+      color: white;
+      box-shadow: 0 3px 8px rgba(24, 119, 242, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #166fe5;
+    }
+
+    .btn-secondary {
+      background: #eaeaea;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d5d5d5;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 25px auto 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eee;
+      max-width: 900px;
+      flex-wrap: wrap;
+    }
+
+    .tabs a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #555;
+      padding-bottom: 6px;
+      transition: 0.3s;
+    }
+
+    .tabs a.active {
+      color: #1877f2;
+      border-bottom: 3px solid #1877f2;
+    }
+
+    .tabs a:hover {
+      color: #1877f2;
+    }
+
+    .posts {
+      width: 90%;
+      max-width: 950px;
+      margin: 25px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .post {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .post:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .post-content {
+      padding: 15px;
+    }
+
+    .post-content h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #1877f2;
+    }
+
+    .post-content p {
+      font-size: 14px;
+      color: #555;
+      word-wrap: break-word;
+    }
+
+    /* Media Query */
+    @media (max-width: 768px) {
+      .profile-section {
+        padding: 15px;
+      }
+
+      .profile-pic {
+        width: 150px;
+        height: 150px;
+      }
+
+      .profile-name {
+        font-size: 22px;
+      }
+
+      .stats {
+        gap: 20px;
+      }
+
+      .tabs {
+        gap: 20px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-section {
+        width: 95%;
+        margin: 15px auto;
+      }
+
+      .profile-pic {
+        width: 120px;
+        height: 120px;
+      }
+
+      .profile-name {
+        font-size: 18px;
+      }
+
+      .profile-bio {
+        font-size: 13px;
+      }
+
+      .btn {
+        font-size: 12px;
+        padding: 6px 16px;
+      }
+
+      .tabs {
+        gap: 10px;
+        font-size: 13px;
+      }
+
+      .post-content h4 {
+        font-size: 14px;
+      }
+
+      .post-content p {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="profile-section">
+    <img id="image" class="profile-pic" alt="Profile Picture">
+    <input type="file" id="myFile" onchange="pickProfilePicture()">
+
+    <h2 class="profile-name" id="profile-name"></h2>
+    <p class="profile-bio">Frontend Developer | Tech Enthusiast | Lifelong Learner</p>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>250</h3>
+        <p>Posts</p>
+      </div>
+      <div class="stat">
+        <h3>1.2k</h3>
+        <p>Followers</p>
+      </div>
+      <div class="stat">
+        <h3>980</h3>
+        <p>Following</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary">Follow</button>
+      <button class="btn btn-secondary">Message</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <a href="#" class="active">Posts</a>
+    <a href="#">Photos</a>
+    <a href="#">About</a>
+  </div>
+
+  <div class="posts">
+    <div class="post">
+      <div class="post-content">
+        <h4>My first project launch</h4>
+        <p>Excited to share my latest web app with you all!</p>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-content">
+        <h4>Weekend coding vibes</h4>
+        <p>Nothing like a good playlist and some JavaScript challenges.</p>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-content">
+        <h4>Campus Hackathon</h4>
+        <p>Had fun collaborating with amazing minds at SQI</p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
+<script>
+  let postDatabase = JSON.parse(localStorage.getItem('savedPost')) || []
+  let loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'))
+  let allUsers = JSON.parse(localStorage.getItem('storedInfo')) || []
+
+  let image = document.getElementById('image')
+  let fileInput = document.getElementById('myFile')
+
+  let profileName = document.getElementById('profile-name')
+  profileName.innerHTML = ${loggedInUser.name}
+
+  window.onload = function () {
+    let userData = allUsers.find(user => user.email === loggedInUser.email)
+    if (userData && userData.profilePic) {
+      image.src = userData.profilePic
+    } else {
+      image.src = "https://via.placeholder.com/170"
+    }
+  }
+
+  function pickProfilePicture() {
+    let file = fileInput.files[0]
+    if (!file) {
+      alert("Please attach a file")
+      return
+    }
+    if (file.size > 1600000) {
+      alert("File too large, please choose an image under 1.5MB")
+      return
+    }
+
+    let reader = new FileReader()
+    reader.readAsDataURL(file)
+    reader.onload = function (e) {
+      let result = e.target.result
+      image.src = result
+
+      let userIndex = allUsers.findIndex(user => user.email === loggedInUser.email)
+      if (userIndex !== -1) {
+        allUsers[userIndex].profilePic = result
+        localStorage.setItem('storedInfo', JSON.stringify(allUsers))
+
+        loggedInUser.profilePic = result
+        localStorage.setItem('loggedInUser', JSON.stringify(loggedInUser))
+      }
+    }
+  }
+</script>
